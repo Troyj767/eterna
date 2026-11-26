@@ -1,0 +1,31 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Gesto 3 · Pinch / Zoom</ion-title>
+    <ion-buttons slot="end"><ion-button (click)="reiniciar()">Restablecer</ion-button></ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content [scrollY]="false">
+  <ion-card class="proposito"><ion-card-content><strong>Gesto 3: Pinch / Zoom</strong><br />Propósito: acercar el plano de salas y estacionamiento para ver el detalle de cada espacio. Pellizca con dos dedos para acercar o alejar; con un dedo arrastra la imagen acercada (doble toque: zoom rápido).</ion-card-content></ion-card>
+
+  <div #stage class="stage"
+       (pointerdown)="bajar($event, stage)" (pointermove)="mover($event, stage)"
+       (pointerup)="soltar($event)" (pointercancel)="soltar($event)"
+       (dblclick)="doble(stage)" (wheel)="rueda($event, stage)">
+    <div class="lienzo" [style.transform]="'translate(' + tx() + 'px,' + ty() + 'px) scale(' + escala() + ')'">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+        <rect width="600" height="400" fill="#FFFFFF" />
+        <rect x="10" y="10" width="580" height="380" rx="10" fill="none" stroke="#14213D" stroke-width="3" />
+        <g font-family="Inter,Arial,sans-serif" font-size="15" fill="#14213D" text-anchor="middle">
+          <rect x="30" y="30" width="160" height="120" fill="#DDF3F1" stroke="#0F9D93" stroke-width="2" /><text x="110" y="95">Sala 1</text><text x="110" y="115" font-size="11" fill="#667085">Disponible</text>
+          <rect x="220" y="30" width="160" height="120" fill="#FDE8DC" stroke="#C2410C" stroke-width="2" /><text x="300" y="95">Sala 2</text><text x="300" y="115" font-size="11" fill="#667085">Ocupada · Fam. Pérez</text>
+          <rect x="410" y="30" width="160" height="120" fill="#DDF3F1" stroke="#0F9D93" stroke-width="2" /><text x="490" y="95">Sala 3</text><text x="490" y="115" font-size="11" fill="#667085">Disponible</text>
+          <rect x="30" y="180" width="250" height="90" fill="#E7EBF1" stroke="#667085" stroke-width="2" /><text x="155" y="230">Capilla</text>
+          <rect x="310" y="180" width="260" height="90" fill="#E7EBF1" stroke="#667085" stroke-width="2" /><text x="440" y="230">Oficina y recepción</text>
+          <rect x="30" y="300" width="540" height="70" fill="#F4F6F9" stroke="#98A2B3" stroke-width="2" stroke-dasharray="8 6" /><text x="300" y="340">Estacionamiento · Carrozas 1 y 2</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="zoom-info"><ion-badge class="acc">Zoom {{ (escala() * 100).toFixed(0) }} %</ion-badge></div>
+</ion-content>

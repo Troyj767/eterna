@@ -1,0 +1,44 @@
+<ion-menu contentId="main-content" menuId="principal">
+  <ion-header>
+    <ion-toolbar color="dark">
+      <!-- Encabezado con logo y nombre -->
+      <div class="menu-head">
+        <div class="logo"><ion-icon name="leaf-outline"></ion-icon></div>
+        <div><strong>Eterna</strong><br /><small>Marta R. · Coordinadora</small></div>
+      </div>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content>
+    <ion-list lines="none">
+      <ion-list-header>Interfaces</ion-list-header>
+      @for (p of interfaces; track p.url) {
+        <ion-menu-toggle [autoHide]="false">
+          <ion-item button detail="false" [routerLink]="p.url" routerDirection="root" routerLinkActive="activo">
+            <ion-icon slot="start" [name]="p.icono"></ion-icon>
+            <ion-label>{{ p.titulo }}</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+      }
+    </ion-list>
+    <ion-list lines="none">
+      <ion-list-header>Gestos</ion-list-header>
+      @for (p of gestos; track p.url) {
+        <ion-menu-toggle [autoHide]="false">
+          <ion-item button detail="false" [routerLink]="p.url" routerDirection="root" routerLinkActive="activo">
+            <ion-icon slot="start" [name]="p.icono"></ion-icon>
+            <ion-label>{{ p.titulo }}</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+      }
+    </ion-list>
+    <ion-list lines="none">
+      <ion-menu-toggle [autoHide]="false">
+        <ion-item button detail="false" (click)="cerrarSesion()">
+          <ion-icon slot="start" name="log-out-outline" color="danger"></ion-icon>
+          <ion-label color="danger">Cerrar sesión</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+    </ion-list>
+  </ion-content>
+</ion-menu>

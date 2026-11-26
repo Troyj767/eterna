@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Logística</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <!-- 1) ion-segment: filtro de día -->
+    <ion-segment value="hoy">
+      <ion-segment-button value="hoy"><ion-label>Hoy</ion-label></ion-segment-button>
+      <ion-segment-button value="manana"><ion-label>Mañana</ion-label></ion-segment-button>
+      <ion-segment-button value="semana"><ion-label>Semana</ion-label></ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <p class="sub">Familia Pérez · Servicio #0142</p>
+
+  <!-- 2) ion-card: recursos disponibles -->
+  <div class="grid3">
+    <ion-card><ion-card-content><ion-icon name="car-outline"></ion-icon><strong>Carroza 1</strong><ion-badge class="ok">Disponible</ion-badge></ion-card-content></ion-card>
+    <ion-card><ion-card-content><ion-icon name="home-outline"></ion-icon><strong>Sala 2</strong><ion-badge class="warn">Ocupada</ion-badge></ion-card-content></ion-card>
+    <ion-card><ion-card-content><ion-icon name="people-outline"></ion-icon><strong>Personal</strong><ion-badge class="acc">4 de 5</ion-badge></ion-card-content></ion-card>
+  </div>
+
+  <!-- 3) ion-list + 4) ion-item-sliding: desliza para avanzar el estado -->
+  <ion-list inset>
+    <ion-list-header><ion-label>Cronograma</ion-label></ion-list-header>
+    @for (p of pasos(); track p.titulo; let i = $index) {
+      <ion-item-sliding #sl>
+        <ion-item lines="full">
+          <ion-icon slot="start" [name]="p.icono" class="ico"></ion-icon>
+          <ion-label><p>{{ p.hora }}</p><h2>{{ p.titulo }}</h2><p>{{ p.equipo }}</p></ion-label>
+          <ion-badge slot="end" [class]="p.clase">{{ p.estado }}</ion-badge>
+        </ion-item>
+        <ion-item-options side="end">
+          <ion-item-option color="primary" (click)="avanzar(i, sl)"><ion-icon slot="top" name="checkmark-outline"></ion-icon>Avanzar</ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+    }
+  </ion-list>
+
+  <!-- 5) ion-fab: notificar a la familia (con confirmación) -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="notificar()"><ion-icon name="notifications-outline"></ion-icon></ion-fab-button>
+  </ion-fab>
+</ion-content>
+
+<app-tab-bar activa="logistica"></app-tab-bar>

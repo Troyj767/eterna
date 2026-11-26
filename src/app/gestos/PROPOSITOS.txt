@@ -1,0 +1,10 @@
+PROPÓSITO DE CADA GESTO (app Eterna · gestión y logística de una funeraria)
+
+1. Swipe para eliminar (ion-item-sliding)
+   Quitar un evento cancelado de la agenda con un solo movimiento, sin abrir otra pantalla.
+2. Pull-to-refresh (ion-refresher)
+   Actualizar la agenda de servicios arrastrando la lista hacia abajo, sin buscar un botón.
+3. Pinch / Zoom sobre una imagen (pointer events)
+   Acercar el plano de salas y estacionamiento para ver el detalle de cada espacio.
+4. Long-press (createGesture)
+   Abrir el menú contextual de un servicio (ver detalle, notificar a la familia, cancelar) sin llenar la pantalla de botones.

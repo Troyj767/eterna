@@ -1,0 +1,16 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Gesto 2 · Pull-to-refresh</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="actualizar($event)"><ion-refresher-content></ion-refresher-content></ion-refresher>
+  <ion-card class="proposito"><ion-card-content><strong>Gesto 2: Pull-to-refresh</strong><br />Propósito: actualizar la agenda de servicios con un gesto, sin buscar un botón. Arrastra la lista hacia abajo y suelta.</ion-card-content></ion-card>
+  <ion-list inset>
+    <ion-list-header><ion-label>Agenda de hoy</ion-label></ion-list-header>
+    @for (a of agenda(); track $index) {
+      <ion-item lines="full"><ion-icon slot="start" [name]="a.icono" class="ico"></ion-icon><ion-label><h2>{{ a.titulo }}</h2><p>{{ a.sub }}</p></ion-label></ion-item>
+    }
+  </ion-list>
+</ion-content>
