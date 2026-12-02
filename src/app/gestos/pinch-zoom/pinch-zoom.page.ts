@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonMenuButton, IonContent, IonCard, IonCardContent, IonBadge } from '@ionic/angular/standalone';
+import { IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonMenuButton, IonContent, IonBadge } from '@ionic/angular/standalone';
 
 /**
  * GESTO 3 · Pinch / Zoom sobre una imagen (plano de salas y estacionamiento)
@@ -9,7 +9,7 @@ import { IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonMenuButton, 
 @Component({
   selector: 'app-pinch-zoom',
   templateUrl: './pinch-zoom.page.html',
-  imports: [IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonMenuButton, IonContent, IonCard, IonCardContent, IonBadge],
+  imports: [IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonMenuButton, IonContent, IonBadge],
 })
 export class PinchZoomPage {
   escala = signal(1);

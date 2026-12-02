@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonButtons, IonMenuButton, IonContent, IonRefresher, IonRefresherContent, IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonList, IonListHeader, IonLabel, IonItem, IonToggle, IonIcon, IonFab, IonFabButton } from '@ionic/angular/standalone';
+import { IonHeader, IonToolbar, IonTitle, IonButtons, IonMenuButton, IonContent, IonRefresher, IonRefresherContent, IonCard, IonCardContent, IonList, IonListHeader, IonLabel, IonItem, IonToggle, IonIcon, IonFab, IonFabButton } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { fingerPrintOutline, notificationsOutline, languageOutline, businessOutline, pricetagsOutline, peopleOutline, logOutOutline } from 'ionicons/icons';
 import { TabBarComponent } from '../../shared/tab-bar.component';
@@ -12,7 +12,7 @@ import { AvisosService } from '../../shared/avisos.service';
 @Component({
   selector: 'app-ajustes',
   templateUrl: './ajustes.page.html',
-  imports: [IonHeader, IonToolbar, IonTitle, IonButtons, IonMenuButton, IonContent, IonRefresher, IonRefresherContent, IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonList, IonListHeader, IonLabel, IonItem, IonToggle, IonIcon, IonFab, IonFabButton, TabBarComponent],
+  imports: [IonHeader, IonToolbar, IonTitle, IonButtons, IonMenuButton, IonContent, IonRefresher, IonRefresherContent, IonCard, IonCardContent, IonList, IonListHeader, IonLabel, IonItem, IonToggle, IonIcon, IonFab, IonFabButton, TabBarComponent],
 })
 export class AjustesPage {
   private avisos = inject(AvisosService);

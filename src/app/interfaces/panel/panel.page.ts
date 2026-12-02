@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonMenuButton, IonContent, IonRefresher, IonRefresherContent, IonCard, IonCardHeader, IonCardSubtitle, IonCardTitle, IonCardContent, IonChip, IonList, IonListHeader, IonLabel, IonItem, IonItemSliding, IonItemOptions, IonItemOption, IonBadge, IonIcon, IonFab, IonFabButton } from '@ionic/angular/standalone';
+import { IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonMenuButton, IonContent, IonRefresher, IonRefresherContent, IonCard, IonList, IonListHeader, IonLabel, IonItem, IonItemSliding, IonItemOptions, IonItemOption, IonBadge, IonIcon, IonFab, IonFabButton } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { notificationsOutline, timeOutline, carOutline, leafOutline, trashOutline, add } from 'ionicons/icons';
 import { TabBarComponent } from '../../shared/tab-bar.component';
@@ -13,7 +13,7 @@ import { Evento } from '../../shared/models';
 @Component({
   selector: 'app-panel',
   templateUrl: './panel.page.html',
-  imports: [IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonMenuButton, IonContent, IonRefresher, IonRefresherContent, IonCard, IonCardHeader, IonCardSubtitle, IonCardTitle, IonCardContent, IonChip, IonList, IonListHeader, IonLabel, IonItem, IonItemSliding, IonItemOptions, IonItemOption, IonBadge, IonIcon, IonFab, IonFabButton, TabBarComponent],
+  imports: [IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonMenuButton, IonContent, IonRefresher, IonRefresherContent, IonCard, IonList, IonListHeader, IonLabel, IonItem, IonItemSliding, IonItemOptions, IonItemOption, IonBadge, IonIcon, IonFab, IonFabButton, TabBarComponent],
 })
 export class PanelPage {
   private avisos = inject(AvisosService);

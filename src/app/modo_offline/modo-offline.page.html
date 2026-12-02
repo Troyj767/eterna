@@ -1,0 +1,121 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-menu-button slot="start"></ion-menu-button>
+    <ion-title>Modo offline</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="app-content offline-page">
+  <section class="offline-intro">
+    <div class="offline-feature-label">
+      <ion-icon name="cloud-offline-outline" aria-hidden="true"></ion-icon>
+      <span>Almacenamiento local</span>
+    </div>
+    <h1>Tu trabajo continúa sin conexión.</h1>
+    <p>Los registros quedan guardados en este dispositivo y esperan la conexión para sincronizarse.</p>
+  </section>
+
+  @if (!offlineStorage.isOnline()) {
+    <div class="offline-alert" role="status">
+      <span class="offline-alert-icon"><ion-icon name="cloud-offline-outline" aria-hidden="true"></ion-icon></span>
+      <span>Estás sin conexión, tus datos se guardarán localmente</span>
+    </div>
+  } @else {
+    <div class="online-alert" role="status">
+      <span class="online-alert-icon"><ion-icon name="cloud-done-outline" aria-hidden="true"></ion-icon></span>
+      <span>Con conexión · {{ pendienteCount() }} registro(s) pendientes</span>
+    </div>
+  }
+
+  <ion-card class="offline-card">
+    <ion-card-content>
+      <div class="section-heading">
+        <div>
+          <h2>Agregar registro a la cola</h2>
+          <p>El contenido se guarda en el almacenamiento local de Ionic.</p>
+        </div>
+        <ion-icon name="save-outline" aria-hidden="true"></ion-icon>
+      </div>
+
+      <form (ngSubmit)="guardar()">
+        <ion-item class="offline-field">
+          <ion-input
+            label="Título"
+            labelPlacement="stacked"
+            name="titulo"
+            placeholder="Ej. Confirmar traslado"
+            [(ngModel)]="titulo"
+            required
+          ></ion-input>
+        </ion-item>
+        <ion-item class="offline-field">
+          <ion-input
+            label="Detalle"
+            labelPlacement="stacked"
+            name="detalle"
+            placeholder="Información que debe quedar guardada"
+            [(ngModel)]="detalle"
+            required
+          ></ion-input>
+        </ion-item>
+        <ion-button expand="block" type="submit" [disabled]="guardando()">
+          <ion-icon slot="start" name="save-outline"></ion-icon>
+          {{ guardando() ? 'Guardando…' : 'Guardar registro' }}
+        </ion-button>
+      </form>
+
+      <div class="simulation-control">
+        <ion-label>
+          <strong>Simular modo sin conexión</strong>
+          <small>Prueba el guardado y la sincronización sin cambiar la red del navegador.</small>
+        </ion-label>
+        <ion-toggle
+          [checked]="offlineStorage.simulateOffline()"
+          (ionChange)="cambiarSimulacion($event.detail.checked)"
+          aria-label="Simular modo sin conexión"
+        ></ion-toggle>
+      </div>
+
+      @if (offlineStorage.errorMessage(); as error) {
+        <p class="offline-error" role="alert">{{ error }}</p>
+      }
+    </ion-card-content>
+  </ion-card>
+
+  <section class="queue-heading">
+    <div>
+      <h2>Registros guardados</h2>
+      <p>{{ pendienteCount() }} pendiente(s) de sincronizar</p>
+    </div>
+    <ion-button
+      fill="outline"
+      size="small"
+      [disabled]="!offlineStorage.isOnline() || pendienteCount() === 0 || offlineStorage.syncing()"
+      (click)="sincronizarAhora()"
+    >
+      <ion-icon slot="start" name="sync-outline"></ion-icon>
+      {{ offlineStorage.syncing() ? 'Sincronizando…' : 'Sincronizar' }}
+    </ion-button>
+  </section>
+
+  <ion-list inset class="offline-records">
+    @for (registro of offlineStorage.records(); track registro.id) {
+      <ion-item>
+        <ion-label>
+          <h2>{{ registro.titulo }}</h2>
+          <p>{{ registro.detalle }}</p>
+          <p>Guardado {{ registro.creadoEn | date: 'short' }}</p>
+        </ion-label>
+        <ion-badge slot="end" [class]="registro.estado">
+          {{ registro.estado === 'pendiente' ? 'En cola' : 'Sincronizado · demo' }}
+        </ion-badge>
+      </ion-item>
+    } @empty {
+      <div class="empty-state">Todavía no hay registros locales.</div>
+    }
+  </ion-list>
+
+  <p class="demo-note">
+    Demo sin API conectada: al recuperar conexión la cola cambia a sincronizada en este dispositivo.
+  </p>
+</ion-content>

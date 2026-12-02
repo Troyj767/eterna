@@ -6,6 +6,7 @@ export const routes: Routes = [
   { path: 'panel', loadComponent: () => import('./interfaces/panel/panel.page').then((m) => m.PanelPage) },
   { path: 'logistica', loadComponent: () => import('./interfaces/logistica/logistica.page').then((m) => m.LogisticaPage) },
   { path: 'ajustes', loadComponent: () => import('./interfaces/ajustes/ajustes.page').then((m) => m.AjustesPage) },
+  { path: 'modo_offline', loadComponent: () => import('./modo_offline/modo-offline.page').then((m) => m.ModoOfflinePage) },
   // /gestos · 4 gestos
   { path: 'gestos/swipe', loadComponent: () => import('./gestos/swipe-eliminar/swipe-eliminar.page').then((m) => m.SwipeEliminarPage) },
   { path: 'gestos/refresh', loadComponent: () => import('./gestos/pull-refresh/pull-refresh.page').then((m) => m.PullRefreshPage) },

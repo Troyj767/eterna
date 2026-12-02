@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonButtons, IonMenuButton, IonContent, IonCard, IonCardContent, IonList, IonItem, IonLabel, IonIcon, IonItemSliding, IonItemOptions, IonItemOption } from '@ionic/angular/standalone';
+import { IonHeader, IonToolbar, IonTitle, IonButtons, IonMenuButton, IonContent, IonList, IonItem, IonLabel, IonIcon, IonItemSliding, IonItemOptions, IonItemOption } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { timeOutline, carOutline, leafOutline, trashOutline } from 'ionicons/icons';
 import { AvisosService } from '../../shared/avisos.service';
@@ -12,7 +12,7 @@ import { Evento } from '../../shared/models';
 @Component({
   selector: 'app-swipe-eliminar',
   templateUrl: './swipe-eliminar.page.html',
-  imports: [IonHeader, IonToolbar, IonTitle, IonButtons, IonMenuButton, IonContent, IonCard, IonCardContent, IonList, IonItem, IonLabel, IonIcon, IonItemSliding, IonItemOptions, IonItemOption],
+  imports: [IonHeader, IonToolbar, IonTitle, IonButtons, IonMenuButton, IonContent, IonList, IonItem, IonLabel, IonIcon, IonItemSliding, IonItemOptions, IonItemOption],
 })
 export class SwipeEliminarPage {
   private avisos = inject(AvisosService);

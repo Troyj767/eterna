@@ -4,8 +4,8 @@
     <ion-title>Gesto 1 · Swipe</ion-title>
   </ion-toolbar>
 </ion-header>
-<ion-content>
-  <ion-card class="proposito"><ion-card-content><strong>Gesto 1: Swipe para eliminar</strong><br />Propósito: quitar un evento cancelado de la agenda con un solo movimiento. Desliza un evento hacia la izquierda y toca «Eliminar».</ion-card-content></ion-card>
+<ion-content class="app-content">
+  <aside class="gesture-note"><p>Desliza un evento hacia la izquierda y toca «Eliminar» para quitar de la agenda un servicio cancelado.</p></aside>
   <ion-list inset>
     @for (e of eventos(); track e.id) {
       <ion-item-sliding #sl>

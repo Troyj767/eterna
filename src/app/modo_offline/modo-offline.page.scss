@@ -1,0 +1,229 @@
+.offline-intro {
+  margin-bottom: 20px;
+}
+
+.offline-feature-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 12px;
+  padding: 7px 11px;
+  border: 1px solid #9b6530;
+  border-radius: 999px;
+  background: #422d1d;
+  color: #ffd39c;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.offline-feature-label ion-icon {
+  font-size: 15px;
+}
+
+.offline-intro h1 {
+  margin: 0;
+  color: #fffaf3;
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 500;
+}
+
+.offline-intro > p:last-child {
+  max-width: 620px;
+  color: #bdb1a2;
+  line-height: 1.6;
+}
+
+.offline-alert,
+.online-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border: 1px solid #a36a32;
+  border-left: 5px solid #f0a24f;
+  border-radius: 12px;
+  background: linear-gradient(105deg, #4a301f, #302820);
+  color: #ffe0b5;
+  font-weight: 600;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 18%);
+}
+
+.online-alert {
+  border-color: #495b70;
+  border-left-color: #8eb6e2;
+  background: linear-gradient(105deg, #293747, #282a2d);
+  color: #d5e5f7;
+}
+
+.offline-alert-icon,
+.online-alert-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.offline-alert-icon {
+  background: #71431f;
+  color: #ffd39c;
+}
+
+.online-alert-icon {
+  background: #394b60;
+  color: #c4dcf8;
+}
+
+.offline-alert-icon ion-icon,
+.online-alert-icon ion-icon {
+  font-size: 19px;
+}
+
+.offline-card {
+  margin: 0 0 24px;
+}
+
+.offline-card ion-card-content {
+  padding: 20px;
+}
+
+.section-heading,
+.queue-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.section-heading {
+  margin-bottom: 12px;
+}
+
+.section-heading h2,
+.queue-heading h2 {
+  margin: 0;
+  color: #f2ebe1;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.section-heading p,
+.queue-heading p {
+  margin: 5px 0 0;
+  color: #bdb1a2;
+  font-size: 12px;
+}
+
+.section-heading > ion-icon {
+  color: #d5bd98;
+  font-size: 24px;
+}
+
+.offline-field {
+  --background: #211e1a;
+  --border-color: #484038;
+  --border-radius: 10px;
+  margin: 10px 0;
+}
+
+form ion-button {
+  margin: 16px 0 20px;
+  --background: #8b714e;
+  --background-activated: #725b3f;
+  text-transform: none;
+}
+
+.simulation-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #403931;
+}
+
+.simulation-control ion-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #f2ebe1;
+  font-size: 12px;
+}
+
+.simulation-control small {
+  color: #bdb1a2;
+  line-height: 1.5;
+}
+
+.offline-error {
+  margin: 14px 0 0;
+  color: #ffb4a9;
+}
+
+.queue-heading {
+  margin: 8px 0 12px;
+}
+
+.offline-records {
+  margin: 0 !important;
+}
+
+.offline-records ion-item {
+  --background: #2c2722;
+}
+
+.offline-records ion-item h2 {
+  color: #f2ebe1;
+  font-size: 13px;
+}
+
+.offline-records ion-item p {
+  overflow-wrap: anywhere;
+}
+
+.offline-records ion-badge {
+  max-width: 125px;
+  text-align: center;
+  white-space: normal;
+}
+
+.offline-records ion-badge.pendiente {
+  background: #5a3b20;
+  color: #ffd39c;
+}
+
+.offline-records ion-badge.sincronizado {
+  background: #33465b;
+  color: #c9def5;
+}
+
+.empty-state {
+  padding: 26px 18px;
+  color: #bdb1a2;
+  text-align: center;
+}
+
+.demo-note {
+  margin: 12px 0 0;
+  color: #958a7d;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .offline-card ion-card-content {
+    padding: 15px;
+  }
+
+  .queue-heading {
+    align-items: flex-start;
+  }
+
+  .queue-heading ion-button {
+    flex: 0 0 auto;
+  }
+}

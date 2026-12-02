@@ -4,8 +4,8 @@
     <ion-title>Gesto 4 · Long-press</ion-title>
   </ion-toolbar>
 </ion-header>
-<ion-content>
-  <ion-card class="proposito"><ion-card-content><strong>Gesto 4: Long-press (menú contextual)</strong><br />Propósito: abrir las acciones de un servicio (ver detalle, notificar, cancelar) sin llenar la pantalla de botones. Mantén presionado un servicio durante medio segundo.</ion-card-content></ion-card>
+<ion-content class="app-content">
+  <aside class="gesture-note"><p>Mantén presionado un servicio durante medio segundo para ver sus acciones disponibles.</p></aside>
   <ion-list inset>
     @for (s of servicios; track s.nombre) {
       <ion-item #fila class="servicio" lines="full"><ion-icon slot="start" [name]="s.icono" class="ico"></ion-icon><ion-label><h2>{{ s.nombre }}</h2><p>{{ s.sub }}</p></ion-label></ion-item>

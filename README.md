@@ -15,10 +15,20 @@ En Chrome: F12 → Ctrl+Shift+M (modo dispositivo) para verla como teléfono. En
 ## Dónde está cada entregable (según la consigna AP3)
 | Entregable | Ubicación |
 |---|---|
-| /interfaces (3 pantallas + capturas) | `src/app/interfaces/` (panel, logistica, ajustes) |
-| /gestos (4 gestos + propósito + capturas) | `src/app/gestos/` (swipe-eliminar, pull-refresh, pinch-zoom, long-press + `PROPOSITOS.txt`) |
-| /menu (ion-menu + capturas) | `src/app/menu/` |
+| /interfaces (3 pantallas) | `src/app/interfaces/` (panel, logistica, ajustes) |
+| /gestos (4 gestos + propósito) | `src/app/gestos/` (swipe-eliminar, pull-refresh, pinch-zoom, long-press + `PROPOSITOS.txt`) |
+| /menu (ion-menu) | `src/app/menu/` |
+| /modo_offline (almacenamiento local + sincronización) | `src/app/modo_offline/` |
 | ENLACE_GITHUB.txt | raíz del proyecto |
+
+### Modo offline
+
+La pantalla `/modo_offline` usa `@ionic/storage-angular` para guardar una cola de registros con IndexedDB
+y fallback a localStorage, mostrar su estado y sincronizarla automáticamente al recuperar conexión.
+El interruptor **Simular modo sin conexión** permite probar el flujo sin desconectar el navegador.
+Como este proyecto no incluye una API/backend, esta demo persiste localmente el cambio de estado de la
+cola; para sincronizar con un servidor hay que conectar `synchronizePending()` en
+`src/app/modo_offline/offline-storage.service.ts` al endpoint de la aplicación.
 
 ## Componentes por pantalla
 | Pantalla | Componentes Ionic |

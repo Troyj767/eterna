@@ -14,9 +14,12 @@
       <ion-list-header>Interfaces</ion-list-header>
       @for (p of interfaces; track p.url) {
         <ion-menu-toggle [autoHide]="false">
-          <ion-item button detail="false" [routerLink]="p.url" routerDirection="root" routerLinkActive="activo">
+          <ion-item button detail="false" [routerLink]="p.url" routerDirection="root" routerLinkActive="activo" [class.offline-nav-item]="p.url === '/modo_offline'">
             <ion-icon slot="start" [name]="p.icono"></ion-icon>
             <ion-label>{{ p.titulo }}</ion-label>
+            @if (p.url === '/modo_offline') {
+              <span slot="end" class="offline-nav-badge">LOCAL</span>
+            }
           </ion-item>
         </ion-menu-toggle>
       }
@@ -34,7 +37,7 @@
     </ion-list>
     <ion-list lines="none">
       <ion-menu-toggle [autoHide]="false">
-        <ion-item button detail="false" (click)="cerrarSesion()">
+        <ion-item button detail="false" class="logout-item" (click)="cerrarSesion()">
           <ion-icon slot="start" name="log-out-outline" color="danger"></ion-icon>
           <ion-label color="danger">Cerrar sesión</ion-label>
         </ion-item>

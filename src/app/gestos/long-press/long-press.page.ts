@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, ElementRef, inject, viewChildren } from '@angular/core';
-import { ActionSheetController, createGesture, IonHeader, IonToolbar, IonTitle, IonButtons, IonMenuButton, IonContent, IonCard, IonCardContent, IonList, IonItem, IonLabel, IonIcon } from '@ionic/angular/standalone';
+import { ActionSheetController, createGesture, IonHeader, IonToolbar, IonTitle, IonButtons, IonMenuButton, IonContent, IonList, IonItem, IonLabel, IonIcon } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { timeOutline, carOutline, leafOutline, eyeOutline, notificationsOutline, trashOutline, close } from 'ionicons/icons';
 import { AvisosService } from '../../shared/avisos.service';
@@ -12,7 +12,7 @@ import { AvisosService } from '../../shared/avisos.service';
 @Component({
   selector: 'app-long-press',
   templateUrl: './long-press.page.html',
-  imports: [IonHeader, IonToolbar, IonTitle, IonButtons, IonMenuButton, IonContent, IonCard, IonCardContent, IonList, IonItem, IonLabel, IonIcon],
+  imports: [IonHeader, IonToolbar, IonTitle, IonButtons, IonMenuButton, IonContent, IonList, IonItem, IonLabel, IonIcon],
 })
 export class LongPressPage implements AfterViewInit {
   private sheet = inject(ActionSheetController);
@@ -58,6 +58,7 @@ export class LongPressPage implements AfterViewInit {
   async menuContextual(nombre: string) {
     const hoja = await this.sheet.create({
       header: nombre,
+      cssClass: 'long-press-actions',
       buttons: [
         { text: 'Ver detalle', icon: 'eye-outline', handler: () => this.avisos.toast('Detalle de ' + nombre) },
         { text: 'Notificar a la familia', icon: 'notifications-outline', handler: () => this.avisos.toast('Aviso enviado', 'primary') },

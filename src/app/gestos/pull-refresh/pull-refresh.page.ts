@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonButtons, IonMenuButton, IonContent, IonRefresher, IonRefresherContent, IonCard, IonCardContent, IonList, IonListHeader, IonItem, IonLabel, IonIcon } from '@ionic/angular/standalone';
+import { IonHeader, IonToolbar, IonTitle, IonButtons, IonMenuButton, IonContent, IonRefresher, IonRefresherContent, IonList, IonListHeader, IonItem, IonLabel, IonIcon } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { timeOutline, carOutline, leafOutline } from 'ionicons/icons';
 import { AvisosService } from '../../shared/avisos.service';
@@ -11,7 +11,7 @@ import { AvisosService } from '../../shared/avisos.service';
 @Component({
   selector: 'app-pull-refresh',
   templateUrl: './pull-refresh.page.html',
-  imports: [IonHeader, IonToolbar, IonTitle, IonButtons, IonMenuButton, IonContent, IonRefresher, IonRefresherContent, IonCard, IonCardContent, IonList, IonListHeader, IonItem, IonLabel, IonIcon],
+  imports: [IonHeader, IonToolbar, IonTitle, IonButtons, IonMenuButton, IonContent, IonRefresher, IonRefresherContent, IonList, IonListHeader, IonItem, IonLabel, IonIcon],
 })
 export class PullRefreshPage {
   private avisos = inject(AvisosService);

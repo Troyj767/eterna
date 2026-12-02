@@ -13,22 +13,52 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content>
-  <p class="sub">Familia Pérez · Servicio #0142</p>
+<ion-content class="app-content">
+  <section class="service-context" aria-label="Servicio seleccionado">
+    <span class="family-mark"><ion-icon name="people-outline"></ion-icon></span>
+    <div class="family-copy">
+      <span>Con la familia</span>
+      <strong>Familia Pérez</strong>
+    </div>
+    <span class="service-reference">Servicio <strong>#0142</strong></span>
+  </section>
 
   <!-- 2) ion-card: recursos disponibles -->
   <div class="grid3">
-    <ion-card><ion-card-content><ion-icon name="car-outline"></ion-icon><strong>Carroza 1</strong><ion-badge class="ok">Disponible</ion-badge></ion-card-content></ion-card>
-    <ion-card><ion-card-content><ion-icon name="home-outline"></ion-icon><strong>Sala 2</strong><ion-badge class="warn">Ocupada</ion-badge></ion-card-content></ion-card>
-    <ion-card><ion-card-content><ion-icon name="people-outline"></ion-icon><strong>Personal</strong><ion-badge class="acc">4 de 5</ion-badge></ion-card-content></ion-card>
+    <ion-card class="resource-card">
+      <ion-card-content>
+        <div class="resource-top"><span class="resource-icon"><ion-icon name="car-outline"></ion-icon></span><ion-badge class="ok">Disponible</ion-badge></div>
+        <span class="resource-type">Traslados</span>
+        <strong>Carroza 1</strong>
+      </ion-card-content>
+    </ion-card>
+    <ion-card class="resource-card">
+      <ion-card-content>
+        <div class="resource-top"><span class="resource-icon"><ion-icon name="home-outline"></ion-icon></span><ion-badge class="warn">Ocupada</ion-badge></div>
+        <span class="resource-type">Velación</span>
+        <strong>Sala 2</strong>
+      </ion-card-content>
+    </ion-card>
+    <ion-card class="resource-card">
+      <ion-card-content>
+        <div class="resource-top"><span class="resource-icon"><ion-icon name="people-outline"></ion-icon></span><ion-badge class="acc">4 de 5</ion-badge></div>
+        <span class="resource-type">Equipo</span>
+        <strong>Personal</strong>
+      </ion-card-content>
+    </ion-card>
   </div>
 
   <!-- 3) ion-list + 4) ion-item-sliding: desliza para avanzar el estado -->
-  <ion-list inset>
-    <ion-list-header><ion-label>Cronograma</ion-label></ion-list-header>
+  <ion-list inset class="timeline-list">
+    <ion-list-header>
+      <ion-label>
+        <h2>Cronograma</h2>
+        <p>Así se desarrollará el servicio</p>
+      </ion-label>
+    </ion-list-header>
     @for (p of pasos(); track p.titulo; let i = $index) {
       <ion-item-sliding #sl>
-        <ion-item lines="full">
+        <ion-item class="timeline-row" lines="full">
           <ion-icon slot="start" [name]="p.icono" class="ico"></ion-icon>
           <ion-label><p>{{ p.hora }}</p><h2>{{ p.titulo }}</h2><p>{{ p.equipo }}</p></ion-label>
           <ion-badge slot="end" [class]="p.clase">{{ p.estado }}</ion-badge>

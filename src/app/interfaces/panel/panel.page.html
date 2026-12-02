@@ -8,27 +8,38 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content>
+<ion-content class="app-content dashboard-page">
   <!-- 1) ion-refresher: desliza hacia abajo para actualizar -->
   <ion-refresher slot="fixed" (ionRefresh)="actualizar($event)"><ion-refresher-content></ion-refresher-content></ion-refresher>
 
   <!-- 2) ion-card: resumen del día -->
-  <ion-card class="resumen">
-    <ion-card-header>
-      <ion-card-subtitle>Servicios activos hoy</ion-card-subtitle>
-      <ion-card-title>{{ total() }}</ion-card-title>
-    </ion-card-header>
-    <ion-card-content>
-      <ion-chip>3 en velación</ion-chip><ion-chip>2 en traslado</ion-chip><ion-chip>2 en sepelio</ion-chip>
-    </ion-card-content>
+  <ion-card class="resumen dashboard-hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Eterna · Agenda de hoy</p>
+      <h1>Honramos cada vida con dignidad y cuidado.</h1>
+      <p>Aquí tienes la agenda y los horarios de hoy.</p>
+    </div>
+    <div class="hero-summary" aria-label="Resumen de servicios del día">
+      <div class="hero-total"><strong>{{ total() }}</strong><span>servicios activos hoy</span></div>
+      <div class="hero-statuses">
+        <span><strong>3</strong> velaciones</span>
+        <span><strong>2</strong> traslados</span>
+        <span><strong>2</strong> sepelios</span>
+      </div>
+    </div>
   </ion-card>
 
   <!-- 3) ion-list + 4) ion-item-sliding: desliza un evento para eliminarlo -->
-  <ion-list inset>
-    <ion-list-header><ion-label>Próximos eventos</ion-label></ion-list-header>
+  <ion-list inset class="event-list">
+    <ion-list-header>
+      <ion-label>
+        <h2>Próximos eventos</h2>
+        <p>Servicios de hoy y mañana</p>
+      </ion-label>
+    </ion-list-header>
     @for (e of eventos(); track e.id) {
       <ion-item-sliding #sl>
-        <ion-item lines="none">
+        <ion-item class="event-row" lines="full">
           <ion-icon slot="start" [name]="e.icono" class="ico"></ion-icon>
           <ion-label><h2>{{ e.titulo }}</h2><p>{{ e.sub }}</p></ion-label>
           <ion-badge slot="end" [class]="e.clase">{{ e.estado }}</ion-badge>

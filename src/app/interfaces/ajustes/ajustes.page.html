@@ -5,26 +5,30 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content>
+<ion-content class="app-content">
   <!-- 4) ion-refresher: desliza hacia abajo para sincronizar -->
   <ion-refresher slot="fixed" (ionRefresh)="sincronizar($event)"><ion-refresher-content></ion-refresher-content></ion-refresher>
 
   <!-- 1) ion-card: perfil -->
-  <ion-card>
-    <ion-card-header>
-      <ion-card-title>Marta R.</ion-card-title>
-      <ion-card-subtitle>Coordinadora · Sucursal Santiago</ion-card-subtitle>
-    </ion-card-header>
+  <ion-card class="profile-card">
+    <ion-card-content>
+      <div class="profile-avatar" aria-hidden="true">MR</div>
+      <div class="profile-details">
+        <span>Coordinadora</span>
+        <strong>Marta R.</strong>
+        <p>Sucursal Santiago</p>
+      </div>
+    </ion-card-content>
   </ion-card>
 
   <!-- 2) ion-list: opciones agrupadas, con 3) ion-toggle -->
-  <ion-list inset>
+  <ion-list inset class="settings-list">
     <ion-list-header><ion-label>Cuenta</ion-label></ion-list-header>
     <ion-item button detail lines="full" (click)="abrir(cuenta[0].texto)"><ion-icon slot="start" [name]="cuenta[0].icono" class="ico"></ion-icon><ion-label>{{ cuenta[0].texto }}</ion-label></ion-item>
     <ion-item lines="full"><ion-icon slot="start" name="notifications-outline" class="ico"></ion-icon><ion-toggle checked>Notificaciones de servicios</ion-toggle></ion-item>
     <ion-item button detail lines="full" (click)="abrir(cuenta[1].texto)"><ion-icon slot="start" [name]="cuenta[1].icono" class="ico"></ion-icon><ion-label>{{ cuenta[1].texto }}</ion-label></ion-item>
   </ion-list>
-  <ion-list inset>
+  <ion-list inset class="settings-list">
     <ion-list-header><ion-label>Operación</ion-label></ion-list-header>
     @for (o of operacion; track o.texto) {
       <ion-item button detail lines="full" (click)="abrir(o.texto)"><ion-icon slot="start" [name]="o.icono" class="ico"></ion-icon><ion-label>{{ o.texto }}</ion-label></ion-item>
