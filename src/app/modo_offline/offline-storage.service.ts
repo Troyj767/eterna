@@ -1,6 +1,7 @@
 import { isPlatformBrowser } from '@angular/common';
-import { inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
+import { computed, effect, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
 import { Storage } from '@ionic/storage-angular';
+import { NetworkService } from '../detector_red/network.service';
 
 export interface OfflineRecord {
   id: string;
@@ -32,6 +33,8 @@ function errorText(error: unknown): string {
 @Injectable({ providedIn: 'root' })
 export class OfflineStorageService {
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
+  // INTEGRACIÓN: el estado de la red lo da el detector (@capacitor/network), no se duplica aquí.
+  private readonly red = inject(NetworkService);
   private readonly storage = new Storage({ name: 'eterna', storeName: 'modo_offline' });
   private readonly initialized = this.storage.create().then(async () => {
     const stored: unknown = await this.storage.get(STORAGE_KEY);
@@ -40,29 +43,22 @@ export class OfflineStorageService {
   });
 
   readonly records = signal<OfflineRecord[]>([]);
-  readonly networkOnline = signal(false);
+  // Mientras el detector consulta el estado inicial (status = null) se usa navigator.onLine.
+  readonly networkOnline = computed(() => this.red.status()?.connected ?? (this.browser ? navigator.onLine : false));
   readonly simulateOffline = signal(false);
   readonly syncing = signal(false);
   readonly errorMessage = signal<string | null>(null);
 
   private syncInProgress = false;
 
-  private readonly handleOnline = () => {
-    this.networkOnline.set(true);
-    this.runAutomaticSync();
-  };
-
-  private readonly handleOffline = () => this.networkOnline.set(false);
-
   constructor() {
     this.initialized.catch((error: unknown) => this.errorMessage.set(errorText(error)));
 
-    if (this.browser) {
-      this.networkOnline.set(navigator.onLine);
-      window.addEventListener('online', this.handleOnline);
-      window.addEventListener('offline', this.handleOffline);
-      if (navigator.onLine) this.runAutomaticSync();
-    }
+    // INTEGRACIÓN detector ↔ modo offline: cada vez que la red (o la simulación) cambia
+    // y hay conexión, se sincroniza solo lo pendiente.
+    effect(() => {
+      if (this.isOnline()) this.runAutomaticSync();
+    });
   }
 
   isOnline(): boolean {
