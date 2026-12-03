@@ -1,0 +1,34 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-menu-button slot="start"></ion-menu-button>
+    <ion-title>Detector de red</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="app-content network-page">
+  <section class="network-intro">
+    <h1>Conectividad del dispositivo</h1>
+    <p>El estado se actualiza automáticamente cuando cambia la conexión.</p>
+  </section>
+
+  @if (network.status(); as status) {
+    <ion-card class="network-card" [class.online]="status.connected" [class.offline]="!status.connected">
+      <ion-card-content>
+        <ion-icon
+          [name]="status.connected ? 'cloud-done-outline' : 'cloud-offline-outline'"
+          aria-hidden="true"
+        ></ion-icon>
+        <div>
+          <h2>{{ status.connected ? 'En línea' : 'Sin conexión' }}</h2>
+          <p>Tipo de conexión: {{ connectionTypeLabel(status.connectionType) }}</p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  } @else {
+    <p class="network-loading" role="status">Consultando estado de la conexión…</p>
+  }
+
+  @if (network.errorMessage(); as error) {
+    <p class="network-error" role="alert">{{ error }}</p>
+  }
+</ion-content>

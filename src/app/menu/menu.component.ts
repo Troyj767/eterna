@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AlertController, ToastController, IonMenu, IonHeader, IonToolbar, IonContent, IonList, IonListHeader, IonItem, IonLabel, IonIcon, IonMenuToggle } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { homeOutline, carOutline, settingsOutline, hammerOutline, listOutline, cloudDownloadOutline, expandOutline, handLeftOutline, logOutOutline, leafOutline, cloudOfflineOutline } from 'ionicons/icons';
+import { homeOutline, carOutline, settingsOutline, hammerOutline, listOutline, cloudDownloadOutline, expandOutline, handLeftOutline, logOutOutline, leafOutline, cloudOfflineOutline, wifiOutline } from 'ionicons/icons';
 
 /**
  * MENÚ LATERAL · ion-menu con navegación, íconos y encabezado (logo y nombre).
@@ -21,6 +21,7 @@ export class MenuComponent {
     { titulo: 'Panel de control', url: '/panel', icono: 'home-outline' },
     { titulo: 'Logística', url: '/logistica', icono: 'car-outline' },
     { titulo: 'Ajustes', url: '/ajustes', icono: 'settings-outline' },
+    { titulo: 'Detector de red', url: '/detector_red', icono: 'wifi-outline' },
     { titulo: 'Modo offline', url: '/modo_offline', icono: 'cloud-offline-outline' },
   ];
   gestos = [
@@ -31,7 +32,7 @@ export class MenuComponent {
   ];
 
   constructor() {
-    addIcons({ homeOutline, carOutline, settingsOutline, hammerOutline, listOutline, cloudDownloadOutline, expandOutline, handLeftOutline, logOutOutline, leafOutline, cloudOfflineOutline });
+    addIcons({ homeOutline, carOutline, settingsOutline, hammerOutline, listOutline, cloudDownloadOutline, expandOutline, handLeftOutline, logOutOutline, leafOutline, cloudOfflineOutline, wifiOutline });
   }
 
   async cerrarSesion() {

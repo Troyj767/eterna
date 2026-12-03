@@ -28,6 +28,8 @@
     "@angular/forms": "^20.3.0",
     "@angular/platform-browser": "^20.3.0",
     "@angular/router": "^20.3.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/network": "^9.0.2",
     "@ionic/angular": "^8.8.21",
     "@ionic/storage-angular": "^4.0.0",
     "ionicons": "^7.4.0",

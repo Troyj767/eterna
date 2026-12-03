@@ -18,8 +18,16 @@ En Chrome: F12 → Ctrl+Shift+M (modo dispositivo) para verla como teléfono. En
 | /interfaces (3 pantallas) | `src/app/interfaces/` (panel, logistica, ajustes) |
 | /gestos (4 gestos + propósito) | `src/app/gestos/` (swipe-eliminar, pull-refresh, pinch-zoom, long-press + `PROPOSITOS.txt`) |
 | /menu (ion-menu) | `src/app/menu/` |
+| /detector_red (estado de red con Capacitor) | `src/app/detector_red/` |
 | /modo_offline (almacenamiento local + sincronización) | `src/app/modo_offline/` |
 | ENLACE_GITHUB.txt | raíz del proyecto |
+
+### Detector de red
+
+La pantalla `/detector_red` consulta el estado inicial con `Network.getStatus()` y escucha los cambios
+con `Network.addListener('networkStatusChange', ...)` de `@capacitor/network`. En el navegador usa el
+soporte web del plugin; para probar cambios de conectividad en Android, sincroniza el plugin con
+`npx cap sync android` y prueba el modo avión en un dispositivo o emulador.
 
 ### Modo offline
 
